@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        overflow: hidden;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 40px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    h1 {
+        font-size: 45px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 20px;
+        margin-bottom: 30px;
+    }
+
+    button {
+        background: white;
+        color: #ff4d6d;
+        border: none;
+        padding: 15px 35px;
+        font-size: 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s ease;
+    }
+
+    button:hover {
+        background: #ffe6ec;
+        transform: scale(1.1);
+    }
+
+    .heart {
+        position: absolute;
+        color: rgba(255,255,255,0.7);
+        font-size: 20px;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh); opacity: 0; }
+        50% { opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Happy Valentine’s Day 💖</h1>
+    <p>
+        From the moment I met you, my world became brighter ✨ <br>
+        You make my heart smile every single day 💕
+    </p>
+
+    <h2>Will You Be My Valentine?</h2>
+
+    <button onclick="yesAnswer()">Yes 💖</button>
+    <button onclick="yesAnswer()">Of Course 😍</button>
+</div>
+
+<script>
+function yesAnswer() {
+    document.body.innerHTML = `
+        <div style="display:flex;justify-content:center;align-items:center;height:100vh;text-align:center;color:white;background:linear-gradient(135deg,#ff758c,#ff7eb3);font-family:Segoe UI;">
+            <div>
+                <h1>Yayyyyy!!! 💍💖</h1>
+                <p style="font-size:22px;">You just made me the happiest person alive! ❤️<br>Forever starts now ✨</p>
+            </div>
+        </div>
+    `;
+}
+
+// Create floating hearts
+for (let i = 0; i < 30; i++) {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤";
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
